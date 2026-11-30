@@ -2,6 +2,9 @@
 
 Every morning we check FlowFi for threats and new security updates, and post the result here. Newest first. You can also read it at flowfiengine.app/security.
 
+## 2026-11-30 — All clear
+Daily checks ran this morning and found no incidents affecting members' wallets or accounts, and no attacks on the website. Sign-in, payments and wallet protections are working as normal. Look-alike wallet pages are showing up again in search results and sponsored ads, using web addresses that look almost right, so type the address yourself or use a saved bookmark instead of clicking a search ad before you sign in or connect a wallet. FlowFi will never ask for your recovery phrase or private key, and our only site is flowfiengine.app.
+
 ## 2026-11-29 — All clear
 Daily checks ran this morning and again this evening and found no incidents affecting members' wallets or accounts, and no attacks on the website. Sign-in, payments and wallet protections are working as normal. Fake "wallet update" and "security check" messages are making the rounds this weekend, pushing people to look-alike pages that ask them to sign a transaction or type in their recovery phrase, so close any page you reached from a message and go to the site yourself. FlowFi will never ask for your recovery phrase or private key, and our only site is flowfiengine.app.
 
