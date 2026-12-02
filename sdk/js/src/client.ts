@@ -3,7 +3,7 @@ import type {
 } from "./types.js";
 
 export const DEFAULT_BASE_URL = "https://flowfiengine.app";
-export const SDK_VERSION = "0.1.1";
+export const SDK_VERSION = "0.2.0";
 
 const KEY_SHAPE = /^ffi_(test_)?[A-Za-z0-9_-]{43}$/;
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
