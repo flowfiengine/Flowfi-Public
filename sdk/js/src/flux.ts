@@ -84,8 +84,9 @@ export interface TradeCheckData {
 }
 
 const MINT = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-/** USDC on Solana: the only asset FLUX prices in today. */
+/** USDC on Solana mainnet: the only asset and network FLUX prices in today. */
 const USDC_SOLANA = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+const SOLANA_MAINNET = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 
 const b64decode = (s: string): string => {
   const g = globalThis as { atob?: (s: string) => string; Buffer?: { from(s: string, e: string): { toString(e: string): string } } };
@@ -120,9 +121,9 @@ export function payWith(client: { createPaymentPayload(required: never): Promise
   };
 }
 
-/** The price of one option in US dollars (USDC only), or null for an asset the SDK can't price. */
+/** The price of one option in US dollars (USDC on Solana mainnet only), or null for one the SDK won't pay. */
 export function optionUsd(o: FluxPaymentOption): number | null {
-  if (o.asset !== USDC_SOLANA || !/^[0-9]{1,30}$/.test(o.amount)) return null;
+  if (o.network !== SOLANA_MAINNET || o.asset !== USDC_SOLANA || !/^[0-9]{1,30}$/.test(o.amount)) return null;
   return Number(o.amount) / 1e6;
 }
 
@@ -138,7 +139,9 @@ export class Flux {
   constructor(options: FluxOptions = {}) {
     this.apiKey = options.apiKey?.trim() || undefined;
     this.pay = options.pay;
-    this.maxUsd = options.maxUsdPerAnswer ?? 0.1;
+    const cap = options.maxUsdPerAnswer ?? 0.1;
+    if (typeof cap !== "number" || !Number.isFinite(cap) || cap < 0) throw new Error("maxUsdPerAnswer must be a number of US dollars, 0 or more.");
+    this.maxUsd = cap;
     this.url = `${(options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "")}/api/mcp`;
     this.timeoutMs = options.timeoutMs ?? 30_000;
     const f = options.fetch ?? (globalThis as { fetch?: typeof fetch }).fetch;

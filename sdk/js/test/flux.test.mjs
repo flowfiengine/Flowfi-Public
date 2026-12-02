@@ -64,6 +64,9 @@ test("a refused payment throws payment_failed; a bad mint never calls", async ()
 test("optionUsd prices USDC only", () => {
   assert.equal(optionUsd(option("20000")), 0.02);
   assert.equal(optionUsd({ ...option(), asset: "So11111111111111111111111111111111111111112" }), null);
+  assert.equal(optionUsd({ ...option(), network: "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1" }), null); // devnet: never paid
+  assert.throws(() => new Flux({ fetch: async () => ok(), maxUsdPerAnswer: Number.NaN }), /maxUsdPerAnswer/);
+  assert.throws(() => new Flux({ fetch: async () => ok(), maxUsdPerAnswer: "1" }), /maxUsdPerAnswer/);
 });
 
 test("payWith: hands the x402 client only the checked option and base64-encodes its payload", async () => {
