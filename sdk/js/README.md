@@ -64,6 +64,37 @@ console.log(read.signals.securityCheck.firewall);   // "passed" | "pending" | ..
 console.log(read.outcome?.peakMultiple);            // since FlowFi's first detection
 ```
 
+## FLUX for agents: pay per answer
+
+`Flux` calls FLUX, FlowFi's MCP connector, as plain methods. When an answer costs money, the SDK pays it over
+[x402](https://x402.org) (USDC on Solana) with your agent's own wallet, then sends the call again. Your wallet signs;
+the SDK never sees a key and FlowFi never holds one. Nothing is charged when an answer fails.
+
+```js
+import { Flux, payWith } from "flowfi";
+import { createSvmClient } from "@x402/svm/client";
+
+const flux = new Flux({ pay: payWith(createSvmClient({ signer })) }); // signer: toClientSvmSigner(your keypair)
+
+const { data } = await flux.checkTrade(mint, { amountUsd: 50 });
+if (data.verdict !== "GO") return; // CAUTION or STOP: don't buy (data.reasons says why)
+```
+
+| Method | What it answers | Price |
+|---|---|---|
+| `checkTrade(mint, { amountUsd })` | Safety check before a buy: GO, CAUTION or STOP for this size, with the reasons | $0.02 |
+| `checkProject(mint)` | Capital flow, social attention and security check for one project | free tier, then $0.05 |
+| `whatsMoving({ limit })` | FlowFi's LIVE map, ranked by capital flow | free tier, then $0.01 |
+| `earlyRadar({ limit })` | The Early Radar, before projects reach the LIVE map | $0.01 |
+| `results()` | FlowFi's track record | free tier, then $0.01 |
+
+- `maxUsdPerAnswer` (default `0.10`): the SDK refuses to pay more than this for one answer and throws `FluxPaymentError` instead.
+- Without `pay`, a paid answer throws `FluxPaymentError` with FLUX's price in `err.payment`.
+- A FlowFi API key (`apiKey`) works too: paid plans get every answer without x402.
+- Each paid answer returns `receipt` (the settlement transaction). A full agent: [`examples/flux-trade-agent.mjs`](examples/flux-trade-agent.mjs).
+
+Information only: FLUX reads known risks, it is not a promise and not financial advice.
+
 ## Errors
 
 Every failed call throws a `FlowFiError`:

@@ -1,7 +1,7 @@
 {
   "name": "flowfi",
-  "version": "0.1.1",
-  "description": "Official TypeScript/JavaScript client for the FlowFi Intelligence API: Validated, Early Radar, Results, one token, market and status.",
+  "version": "0.2.0",
+  "description": "Official TypeScript/JavaScript client for FlowFi: the Intelligence API and FLUX for agents (trade safety check, pay per answer over x402).",
   "keywords": [
     "flowfi",
     "solana",
@@ -9,7 +9,10 @@
     "api",
     "sdk",
     "market-intelligence",
-    "early-radar"
+    "early-radar",
+    "x402",
+    "mcp",
+    "ai-agents"
   ],
   "homepage": "https://flowfiengine.app/developers",
   "repository": {
