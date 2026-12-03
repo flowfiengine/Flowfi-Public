@@ -1,0 +1,33 @@
+{
+  "name": "flowfi-solana-agent-kit",
+  "version": "0.1.0",
+  "description": "FLUX for Solana Agent Kit: a GO / CAUTION / STOP safety check before every Solana buy, paid per answer over x402.",
+  "keywords": ["solana-agent-kit", "solana", "ai-agents", "trading", "safety", "rug-check", "x402", "flowfi", "flux"],
+  "homepage": "https://flowfiengine.app/flux/connect",
+  "repository": { "type": "git", "url": "git+https://github.com/flowfiengine/flowfi-public.git", "directory": "sdk/solana-agent-kit" },
+  "bugs": { "url": "https://github.com/flowfiengine/flowfi-public/issues" },
+  "license": "MIT",
+  "author": "FlowFi",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": { "flowfi": "^0.2.0" },
+  "peerDependencies": { "solana-agent-kit": "^2.0.0", "zod": "^3.24.0" },
+  "devDependencies": { "typescript": "5.9.3", "zod": "3.25.76" }
+}
