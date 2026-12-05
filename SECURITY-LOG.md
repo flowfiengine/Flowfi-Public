@@ -2,6 +2,9 @@
 
 Every morning we check FlowFi for threats and new security updates, and post the result here. Newest first. You can also read it at flowfiengine.app/security.
 
+## 2026-12-05 — All clear
+Daily checks ran this morning and found no incidents affecting members' wallets or accounts, and no attacks on the website. Sign-in, payments and wallet protections are working as normal. Scammers posing as "support" are reaching out first in private messages this weekend, offering to fix a stuck trade or a missing balance if you sign a transaction or share a code, so remember that real support never messages you first and never needs you to sign anything to help. FlowFi will never ask for your recovery phrase or private key, and our only site is flowfiengine.app.
+
 ## 2026-12-04 — All clear
 Daily checks ran this morning and again this evening and found no incidents affecting members' wallets or accounts, and no attacks on the website. Sign-in, payments and wallet protections are working as normal. Phishing emails and messages dressed up as "security alerts" are asking people to re-verify their wallet or account through a link before it gets "locked", so never act on a warning that arrives by email or message: open the app or type flowfiengine.app yourself and check there. FlowFi will never ask for your recovery phrase or private key, and our only site is flowfiengine.app.
 
